@@ -14,13 +14,49 @@ The task is to classify six-element binary vectors according to whether they are
 ## Network and training
 
 - Architecture: 6 input units → 2 hidden units → 1 output unit
-- Activation function: sigmoid in both layers
-- Loss function: half the sum of squared errors
 - Optimization: full-batch gradient descent with momentum
 - Learning rate: 0.1
 - Momentum coefficient: 0.9
 - Training iterations: 7,000
 - Random seed: 42
+
+### Activation function
+
+The sigmoid function is used in both the hidden and output layers:
+
+$$
+\sigma(z) = \frac{1}{1 + e^{-z}}
+$$
+
+Its derivative is used during backpropagation:
+
+$$
+\sigma'(z) = \sigma(z)\bigl(1 - \sigma(z)\bigr)
+$$
+
+### Error function
+
+The loss is half the sum of squared errors across all 64 inputs:
+
+$$
+E = \frac{1}{2}\sum_{c=1}^{64}(\hat{y}_c - y_c)^2
+$$
+
+Here, $\hat{y}_c$ is the network output and $y_c$ is the target label for input $c$.
+
+### Weight adjustment
+
+The weights are updated using gradient descent with momentum:
+
+$$
+\Delta w_t = \alpha \Delta w_{t-1} - \eta \frac{\partial E}{\partial w_t}
+$$
+
+$$
+w_{t+1} = w_t + \Delta w_t
+$$
+
+where $\eta = 0.1$ is the learning rate, $\alpha = 0.9$ is the momentum coefficient, and $\Delta w_{-1} = 0$ is the initial momentum term. Biases are updated using the same rule.
 
 ## Results
 
